@@ -1,6 +1,6 @@
 import type { Instrument, Voice } from '../../../shared/types';
 export const instrumentNames: Record<Instrument, string> = {
-  bell: '钟琴', pluck: '拨弦', bass: '低音', drum: '打击',
+  bell: '钟琴', pluck: '拨弦', bass: '低音', drum: '打击', pad: '延音',
 };
 export const defaultVoices: Voice[] = [
   { name: '西北', birth: 'bell', death: 'pluck', root: 60, gain: 0.55, muted: false },

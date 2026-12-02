@@ -4,9 +4,10 @@ import { copyDocument } from '../shared/copy';
 import { defaultRule } from '../features/rules';
 import { makePattern } from '../features/grid';
 import { defaultVoices } from '../features/mapping';
+import { defaultTopologyVoice } from '../features/topology';
 import { defaultRhythm } from '../features/rhythm';
 function initialDocument(): BandDocument {
-  return { size: 24, seed: makePattern('garden', 24), rule: structuredClone(defaultRule), voices: structuredClone(defaultVoices), rhythm: defaultRhythm() };
+  return { size: 24, seed: makePattern('garden', 24), rule: structuredClone(defaultRule), voices: structuredClone(defaultVoices), topology: structuredClone(defaultTopologyVoice), rhythm: defaultRhythm() };
 }
 export function useBand() {
   const [document, setDocument] = useState(initialDocument);

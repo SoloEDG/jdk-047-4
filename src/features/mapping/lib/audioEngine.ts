@@ -28,11 +28,22 @@ export function createAudioEngine(): AudioEngine {
         const gain = context.createGain();
         const pan = context.createStereoPanner();
         const hz = 440 * 2 ** ((note.midi - 69) / 12);
-        source.type = note.instrument === 'bell' ? 'sine' : note.instrument === 'pluck' ? 'triangle' : note.instrument === 'bass' ? 'sawtooth' : 'square';
-        source.frequency.setValueAtTime(note.instrument === 'drum' ? 150 : hz, now);
-        if (note.instrument === 'drum') source.frequency.exponentialRampToValueAtTime(45, now + note.duration);
+        source.type = note.instrument === 'bell' ? 'sine' : note.instrument === 'pluck' ? 'triangle' : note.instrument === 'bass' ? 'sawtooth' : note.instrument === 'pad' ? 'sine' : 'square';
+        if (note.instrument === 'drum') {
+          source.frequency.setValueAtTime(150, now);
+          source.frequency.exponentialRampToValueAtTime(45, now + note.duration);
+        } else if (note.instrument === 'pad') {
+          // 延续音：轻微失谐的长 pad，缓慢起伏。
+          source.frequency.setValueAtTime(hz, now);
+          source.detune.setValueAtTime(-6, now);
+          source.detune.linearRampToValueAtTime(6, now + note.duration);
+        } else {
+          source.frequency.setValueAtTime(hz, now);
+        }
         gain.gain.setValueAtTime(0, now);
-        gain.gain.linearRampToValueAtTime(note.gain * 0.055, now + 0.006);
+        const peak = note.gain * (note.instrument === 'pad' ? 0.045 : 0.055);
+        const attack = note.instrument === 'pad' ? 0.09 : 0.006;
+        gain.gain.linearRampToValueAtTime(peak, now + attack);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + note.duration);
         pan.pan.value = note.pan;
         source.connect(gain).connect(pan).connect(context.destination);

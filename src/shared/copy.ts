@@ -8,6 +8,9 @@ export function frameDocument(frame: PerformanceFrame, size: number): BandDocume
     seed: [...frame.input],
     rule: structuredClone(frame.rule),
     voices: structuredClone(frame.voices),
+    topology: frame.topology ? structuredClone(frame.topology) : {
+      form: 'bell', vanish: 'pluck', merge: 'bass', split: 'drum', root: 55, gain: 0.5, muted: false,
+    },
     rhythm: structuredClone(frame.rhythm),
   };
 }
